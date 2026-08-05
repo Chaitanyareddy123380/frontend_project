@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noticeboard — Job Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">▣</span>
+    <span class="brand-name">Noticeboard</span>
+  </div>
+  <nav class="tabs" id="mainTabs">
+    <button class="tab active" data-view="browse">Browse jobs</button>
+    <button class="tab" data-view="saved">Saved <span class="count" id="savedCount">0</span></button>
+    <button class="tab" data-view="applications">My applications <span class="count" id="appCount">0</span></button>
+    <button class="tab" data-view="recruiter">Recruiter dashboard</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- BROWSE VIEW -->
+  <section class="view" id="view-browse">
+    <div class="board-head">
+      <h1>Pin your next role.</h1>
+      <p class="sub">Fresh postings from teams hiring right now — search, filter, and apply in a click.</p>
+    </div>
+
+    <div class="search-row">
+      <input type="text" id="searchInput" placeholder="Search by title, company, or keyword…">
+      <select id="sortSelect">
+        <option value="newest">Newest first</option>
+        <option value="salaryHigh">Salary: high to low</option>
+        <option value="salaryLow">Salary: low to high</option>
+      </select>
+    </div>
+
+    <div class="board-layout">
+      <aside class="filters">
+        <h3>Filter</h3>
+
+        <div class="filter-group">
+          <h4>Job type</h4>
+          <div id="filterType" class="chip-group"></div>
+        </div>
+
+        <div class="filter-group">
+          <h4>Category</h4>
+          <div id="filterCategory" class="chip-group"></div>
+        </div>
+
+        <div class="filter-group">
+          <h4>Location</h4>
+          <div id="filterLocation" class="chip-group"></div>
+        </div>
+
+        <div class="filter-group">
+          <h4>Experience</h4>
+          <div id="filterExperience" class="chip-group"></div>
+        </div>
+
+        <button class="clear-filters" id="clearFilters">Clear all filters</button>
+      </aside>
+
+      <div class="listings-col">
+        <div class="results-meta" id="resultsMeta"></div>
+        <div id="jobList" class="job-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAVED VIEW -->
+  <section class="view hidden" id="view-saved">
+    <div class="board-head">
+      <h1>Saved jobs.</h1>
+      <p class="sub">Postings you've pinned for later.</p>
+    </div>
+    <div id="savedList" class="job-list stacked"></div>
+    <div class="empty-state hidden" id="savedEmpty">
+      <p><strong>Nothing pinned yet.</strong></p>
+      <p>Save a job from the board and it'll show up here.</p>
+    </div>
+  </section>
+
+  <!-- APPLICATIONS VIEW -->
+  <section class="view hidden" id="view-applications">
+    <div class="board-head">
+      <h1>My applications.</h1>
+      <p class="sub">A record of everything you've sent out.</p>
+    </div>
+    <div id="applicationsList" class="app-list"></div>
+    <div class="empty-state hidden" id="appEmpty">
+      <p><strong>No applications yet.</strong></p>
+      <p>When you apply to a job, it'll be logged here.</p>
+    </div>
+  </section>
+
+  <!-- RECRUITER VIEW -->
+  <section class="view hidden" id="view-recruiter">
+    <div class="board-head">
+      <h1>Recruiter dashboard.</h1>
+      <p class="sub">Post a role, track applicants, manage your listings.</p>
+    </div>
+
+    <div class="recruiter-layout">
+      <form class="post-form" id="postForm">
+        <h3>Post a new job</h3>
+
+        <label>Job title
+          <input type="text" id="f_title" required placeholder="e.g. Senior Frontend Engineer">
+        </label>
+
+        <label>Company
+          <input type="text" id="f_company" required placeholder="e.g. Kestrel Labs">
+        </label>
+
+        <div class="form-row">
+          <label>Location
+            <input type="text" id="f_location" required placeholder="e.g. Remote, Austin TX">
+          </label>
+          <label>Job type
+            <select id="f_type">
+              <option>Full-time</option>
+              <option>Part-time</option>
+              <option>Contract</option>
+              <option>Internship</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>Category
+            <select id="f_category">
+              <option>Engineering</option>
+              <option>Design</option>
+              <option>Product</option>
+              <option>Marketing</option>
+              <option>Sales</option>
+              <option>Operations</option>
+            </select>
+          </label>
+          <label>Experience level
+            <select id="f_experience">
+              <option>Entry</option>
+              <option>Mid</option>
+              <option>Senior</option>
+              <option>Lead</option>
+            </select>
+          </label>
+        </div>
+
+        <label>Salary (annual, USD)
+          <input type="number" id="f_salary" required placeholder="e.g. 95000">
+        </label>
+
+        <label>Description
+          <textarea id="f_description" rows="4" required placeholder="What will this person do?"></textarea>
+        </label>
+
+        <button type="submit" class="btn-primary">Post job</button>
+      </form>
+
+      <div class="recruiter-listings">
+        <h3>Your postings <span class="count" id="myPostCount">0</span></h3>
+        <div id="myPostings" class="posting-list"></div>
+        <div class="empty-state hidden" id="myPostEmpty">
+          <p><strong>You haven't posted anything yet.</strong></p>
+          <p>Use the form to publish your first listing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- APPLY MODAL -->
+<div class="modal-overlay hidden" id="applyModal">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+    <div class="modal-head">
+      <span class="stamp-badge" id="modalJobType"></span>
+      <h2 id="modalJobTitle"></h2>
+      <p id="modalJobCompany" class="modal-company"></p>
+    </div>
+    <form id="applyForm">
+      <label>Full name
+        <input type="text" id="a_name" required placeholder="Your name">
+      </label>
+      <label>Email
+        <input type="email" id="a_email" required placeholder="you@email.com">
+      </label>
+      <label>Résumé link
+        <input type="url" id="a_resume" placeholder="Link to your resume (optional)">
+      </label>
+      <label>Cover note
+        <textarea id="a_note" rows="4" placeholder="Why you're a fit for this role…"></textarea>
+      </label>
+      <button type="submit" class="btn-primary full">Send application</button>
+    </form>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast hidden" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
